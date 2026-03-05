@@ -1,0 +1,150 @@
+/* Google Font import (Overpass 400,700) */
+@import url("https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap");
+
+:root {
+  /* Colors (from style-guide.md) */
+  --color-primary: hsl(25, 97%, 53%);
+  --color-white: hsl(0, 100%, 100%);
+  --color-grey-500: hsl(217, 12%, 63%);
+  --color-grey-900: hsl(213, 19%, 18%);
+  --color-grey-950: hsl(216, 12%, 8%);
+
+  /* Typography */
+  --font-family-body:
+    "Overpass", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-size-body: 15px;
+}
+
+/* Minimal reset (based on Josh W. Comeau's custom CSS reset) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin on all elements */
+* {
+  margin: 0;
+}
+
+/* Reset lists */
+ul,
+li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Base styles using the variables */
+html,
+body {
+  height: 100%;
+}
+img {
+  display: block;
+  width: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  color: var(--color-grey-500);
+  background-color: var(--color-grey-950);
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  line-height: 1.5;
+}
+.rating {
+  margin-top: auto;
+  max-width: 80dvw;
+  width: 350px;
+  aspect-ratio: 1;
+  background: linear-gradient(
+    135deg,
+    var(--color-grey-900) 0%,
+    var(--color-grey-950) 100%
+  );
+  border-radius: 10px;
+  corner-shape: round;
+  padding: 2rem;
+}
+.rating > * {
+  margin-bottom: 1rem;
+}
+.rating img {
+  box-sizing: content-box;
+  width: 12px;
+  aspect-ratio: 1;
+  padding: 0.8rem;
+  border-radius: 50%;
+  background: rgb(from var(--color-white) r g b / 0.1);
+}
+.rating h2 {
+  color: var(--color-white);
+}
+.rating p {
+  font-size: calc(var(--font-size-body) - 1px);
+}
+.rating ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.rating ul li {
+  --w: 40px;
+  list-style: none;
+  width: var(--w);
+  height: var(--w);
+  border-radius: 50%;
+  background: rgb(from var(--color-white) r g b / 0.1);
+  display: grid;
+  place-items: center;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.rating ul li:hover,
+.rating ul li.active {
+  background: var(--color-white);
+  color: var(--color-grey-950);
+}
+.rating button {
+  display: block;
+  width: 100%;
+  font: inherit;
+  border: 0;
+  border-radius: 50vw;
+  padding: 0.5rem;
+  margin-top: 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-grey-950);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  font-size: calc(var(--font-size-body) - 2px);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.hide {
+  display: none;
+}
+.success {
+  text-align: center;
+}
+.success img {
+  all: unset;
+}
+.success .custom__para {
+  width: fit-content;
+  color: rgb(from var(--color-primary) r g b / 0.7);
+  background: rgb(from var(--color-white) r g b / 0.1);
+  border-radius: 50vw;
+  padding: 0.2rem 1rem;
+  margin: 1rem auto 2rem;
+  align-items: center;
+}
